@@ -20,7 +20,15 @@ WebSocket 推送——盘口、最优买卖价、成交和各平台结算所用�
 
 ## Sample / 样本
 
-<!-- SAMPLE-TABLE -->
+**2026-12-26, 04:54:40 – 05:01:00 UTC**, BTC, all three venues over the same 6 minutes 20 seconds. The window holds one whole 5-minute market (04:55–05:00) on Polymarket and Predict.fun, and the 05:00 turnover on all three: the 15-minute markets close and the next ones open.
+
+| file | venue | messages | of which |
+|---|---|---|---|
+| [`samples/polymarket-btc.jsonl.gz`](samples/polymarket-btc.jsonl.gz) | Polymarket | 237,376 | 7 `snapshot`, 181,865 `delta`, 50,150 `bbo`, 4,577 `trade`, 760 `price` |
+| [`samples/predict-btc.jsonl.gz`](samples/predict-btc.jsonl.gz) | Predict.fun | 21,737 | 9,811 `snapshot`, 6,903 `bbo`, 4,631 `trade`, 380 `price` |
+| [`samples/kalshi-btc.jsonl.gz`](samples/kalshi-btc.jsonl.gz) | Kalshi | 332,521 | 3 `snapshot`, 228,096 `delta`, 81,392 `bbo`, 22,647 `trade`, 380 `price` |
+
+**2026-12-26 04:54:40 – 05:01:00 UTC**，BTC，三个平台同一段 6 分 20 秒。其中有 Polymarket 与 Predict.fun 完整的一局 5 分钟市场（04:55–05:00），以及三个平台 05:00 的换轮：15 分钟市场收盘、下一轮开盘。
 
 Each file is one connection subscribed to BTC with every channel
 (`{"op":"subscribe","assets":["BTC"]}`). One line is one WebSocket message, written
