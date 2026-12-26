@@ -49,6 +49,8 @@ and deltas, and check the result against the best bid and ask the server sent.
 ```bash
 git clone https://github.com/outcometick/live-stream-samples
 cd live-stream-samples
+python examples/replay.py samples/polymarket-btc.jsonl.gz
+python examples/replay.py samples/predict-btc.jsonl.gz
 python examples/replay.py samples/kalshi-btc.jsonl.gz
 ```
 
@@ -60,7 +62,7 @@ connection:
 ```bash
 pip install "websockets>=13"
 export OT_LIVE_KEY="lk_..."
-python examples/connect.py kalshi      # or: polymarket, predict
+python examples/connect.py polymarket      # or: predict, kalshi (one key per venue)
 ```
 
 ## Messages / 消息
